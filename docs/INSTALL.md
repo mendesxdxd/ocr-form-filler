@@ -8,7 +8,7 @@
 
 1. Abra o Firefox e acesse `about:debugging#/runtime/this-firefox`
 2. Clique em **Carregar extensão temporária...**
-3. Navegue até a pasta `botabm/extension/` e selecione o arquivo `manifest.json`
+3. Navegue até a pasta `extension/` e selecione o arquivo `manifest.json`
 4. A extensão vai aparecer na barra do Firefox com o ícone azul
 
 **Nota:** extensões temporárias são removidas ao fechar o Firefox. 

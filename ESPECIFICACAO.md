@@ -294,7 +294,7 @@ A detecção é automática: se o documento do proprietário tiver 14 dígitos (
 8. Campos faltantes ficam destacados em amarelo
 9. Eu preencho manualmente: Tipo Motorista / Tipo de Contrato / Celular
 10. Reviso tudo
-11. Clico em "Enviar" no próprio formulário da ABM
+11. Clico em "Enviar" no próprio formulário da Sistema
 12. Extensão limpa os dados da memória automaticamente
 
 ---
@@ -310,7 +310,7 @@ ocr-form-bot/
 │   │   ├── popup.css
 │   │   └── popup.js
 │   ├── content/
-│   │   ├── content.js          # Script injetado nas páginas da ABM
+│   │   ├── content.js          # Script injetado nas páginas da Sistema
 │   │   └── content.css
 │   ├── background/
 │   │   └── service-worker.js
@@ -338,7 +338,7 @@ ocr-form-bot/
 │   ├── DEPLOY.md               # Como fazer deploy do Worker no Cloudflare
 │   └── PROMPTS.md              # Documentação dos prompts de extração
 │
-├── briefing_abm_risk.md        # Este arquivo
+├── ESPECIFICACAO.md        # Este arquivo
 └── README.md
 ```
 
@@ -543,7 +543,7 @@ Entregáveis:
 - [ ] Documentação em `docs/DEPLOY.md` (como fazer deploy do Worker)
 
 **Critério de aceitação da Fase 1:**
-- Eu consigo abrir o formulário de Motorista da ABM, clicar na extensão, anexar uma CNH + comprovante, e os campos são preenchidos corretamente.
+- Eu consigo abrir o formulário de Motorista da Sistema, clicar na extensão, anexar uma CNH + comprovante, e os campos são preenchidos corretamente.
 
 ### **Fase 2 — Cobertura completa (só depois da Fase 1 aprovada)**
 - Extração de CRLV

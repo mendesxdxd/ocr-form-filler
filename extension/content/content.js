@@ -22,15 +22,15 @@ function sanitizarTexto(texto) {
  */
 function exibirNotificacao(tipo, titulo, mensagem, duracao = 8000) {
   // Remover notificações anteriores
-  document.querySelectorAll('.abm-notificacao').forEach(el => el.remove());
+  document.querySelectorAll('.sf-notificacao').forEach(el => el.remove());
 
   const div = document.createElement('div');
-  div.className = `abm-notificacao abm-notificacao-${tipo}`;
+  div.className = `sf-notificacao sf-notificacao-${tipo}`;
 
-  let html = `<div class="abm-notificacao-titulo">${sanitizarTexto(titulo)}</div>`;
+  let html = `<div class="sf-notificacao-titulo">${sanitizarTexto(titulo)}</div>`;
 
   if (Array.isArray(mensagem) && mensagem.length > 0) {
-    html += '<ul class="abm-notificacao-lista">';
+    html += '<ul class="sf-notificacao-lista">';
     mensagem.forEach(item => {
       html += `<li>${sanitizarTexto(item)}</li>`;
     });
@@ -43,7 +43,7 @@ function exibirNotificacao(tipo, titulo, mensagem, duracao = 8000) {
 
   // Fechar ao clicar
   div.addEventListener('click', () => {
-    div.style.animation = 'abm-slide-out 0.3s ease-in forwards';
+    div.style.animation = 'sf-slide-out 0.3s ease-in forwards';
     setTimeout(() => div.remove(), 300);
   });
 
@@ -53,7 +53,7 @@ function exibirNotificacao(tipo, titulo, mensagem, duracao = 8000) {
   if (duracao > 0) {
     setTimeout(() => {
       if (div.parentNode) {
-        div.style.animation = 'abm-slide-out 0.3s ease-in forwards';
+        div.style.animation = 'sf-slide-out 0.3s ease-in forwards';
         setTimeout(() => div.remove(), 300);
       }
     }, duracao);

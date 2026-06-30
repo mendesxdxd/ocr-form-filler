@@ -23,7 +23,7 @@ function preencherTexto(seletor, valor) {
   if (!campo || valor === null || valor === undefined) return false;
 
   campo.value = valor;
-  // Disparar evento de mudança para que o sistema ABM detecte
+  // Disparar evento de mudança para que o sistema detecte
   campo.dispatchEvent(new Event('input', { bubbles: true }));
   campo.dispatchEvent(new Event('change', { bubbles: true }));
   return true;
@@ -111,12 +111,12 @@ function preencherCheckbox(seletor, marcado) {
 function destacarCampo(seletor) {
   const campo = document.getElementById(seletor);
   if (!campo) return;
-  campo.classList.add('abm-campo-faltante');
+  campo.classList.add('sf-campo-faltante');
 
   // Para select2, destacar o container visual também
   const container = campo.closest('.form-group');
   if (container) {
-    container.classList.add('abm-grupo-faltante');
+    container.classList.add('sf-grupo-faltante');
   }
 }
 
@@ -124,20 +124,20 @@ function destacarCampo(seletor) {
  * Remove destaque de todos os campos
  */
 function limparDestaques() {
-  document.querySelectorAll('.abm-campo-faltante').forEach(el => {
-    el.classList.remove('abm-campo-faltante');
+  document.querySelectorAll('.sf-campo-faltante').forEach(el => {
+    el.classList.remove('sf-campo-faltante');
   });
-  document.querySelectorAll('.abm-grupo-faltante').forEach(el => {
-    el.classList.remove('abm-grupo-faltante');
+  document.querySelectorAll('.sf-grupo-faltante').forEach(el => {
+    el.classList.remove('sf-grupo-faltante');
   });
 }
 
 /**
- * Busca o ID do estado via AJAX do próprio sistema ABM
+ * Busca o ID do estado via AJAX do próprio sistema
  * @param {string} siglaEstado - Sigla do estado (ex: SP)
  * @returns {Promise<{id: string, texto: string}|null>}
  */
-async function buscarEstadoABM(siglaEstado) {
+async function buscarEstadoSistema(siglaEstado) {
   const nomeEstado = ESTADOS_BR[siglaEstado];
   if (!nomeEstado) return null;
 
@@ -156,12 +156,12 @@ async function buscarEstadoABM(siglaEstado) {
 }
 
 /**
- * Busca o ID da cidade via AJAX do próprio sistema ABM
- * @param {string} estadoId - ID do estado no sistema ABM
+ * Busca o ID da cidade via AJAX do próprio sistema
+ * @param {string} estadoId - ID do estado no sistema
  * @param {string} nomeCidade - Nome da cidade
  * @returns {Promise<{id: string, texto: string}|null>}
  */
-async function buscarCidadeABM(estadoId, nomeCidade) {
+async function buscarCidadeSistema(estadoId, nomeCidade) {
   if (!estadoId || !nomeCidade) return null;
 
   try {
@@ -378,9 +378,9 @@ async function preencherMotorista(dadosCNH, dadosComprovante, dadosExtras) {
       preenchidos.push('Complemento');
     }
 
-    // Estado (select2 AJAX — buscar ID no sistema ABM)
+    // Estado (select2 AJAX — buscar ID no sistema)
     if (dadosComprovante.estado) {
-      const estadoResult = await buscarEstadoABM(dadosComprovante.estado);
+      const estadoResult = await buscarEstadoSistema(dadosComprovante.estado);
       if (estadoResult) {
         if (preencherSelect2Ajax('estado_id', estadoResult.id, estadoResult.texto)) {
           preenchidos.push('Estado');
@@ -389,7 +389,7 @@ async function preencherMotorista(dadosCNH, dadosComprovante, dadosExtras) {
           if (dadosComprovante.cidade) {
             // Pequeno delay para o sistema processar o estado
             await new Promise(r => setTimeout(r, 500));
-            const cidadeResult = await buscarCidadeABM(estadoResult.id, dadosComprovante.cidade);
+            const cidadeResult = await buscarCidadeSistema(estadoResult.id, dadosComprovante.cidade);
             if (cidadeResult) {
               if (preencherSelect2Ajax('cidade_id', cidadeResult.id, cidadeResult.texto)) {
                 preenchidos.push('Cidade');
@@ -428,7 +428,7 @@ async function preencherMotorista(dadosCNH, dadosComprovante, dadosExtras) {
       }
     }
 
-    // Telefone e Celular (mesmo valor — enviar só dígitos para a máscara da ABM)
+    // Telefone e Celular (mesmo valor — enviar só dígitos para a máscara do sistema)
     if (dadosExtras.telefone) {
       const telDigitos = dadosExtras.telefone.replace(/\D/g, '');
       if (preencherTexto('telefone', telDigitos)) {
@@ -472,7 +472,7 @@ async function preencherMotorista(dadosCNH, dadosComprovante, dadosExtras) {
 
       // Estado (select2 AJAX)
       if (cep.estado) {
-        const estadoResult = await buscarEstadoABM(cep.estado);
+        const estadoResult = await buscarEstadoSistema(cep.estado);
         if (estadoResult) {
           if (preencherSelect2Ajax('estado_id', estadoResult.id, estadoResult.texto)) {
             preenchidos.push('Estado');
@@ -480,7 +480,7 @@ async function preencherMotorista(dadosCNH, dadosComprovante, dadosExtras) {
             // Cidade (depende do estado)
             if (cep.cidade) {
               await new Promise(r => setTimeout(r, 500));
-              const cidadeResult = await buscarCidadeABM(estadoResult.id, cep.cidade);
+              const cidadeResult = await buscarCidadeSistema(estadoResult.id, cep.cidade);
               if (cidadeResult) {
                 if (preencherSelect2Ajax('cidade_id', cidadeResult.id, cidadeResult.texto)) {
                   preenchidos.push('Cidade');
@@ -514,7 +514,7 @@ async function preencherMotorista(dadosCNH, dadosComprovante, dadosExtras) {
 // ============================
 
 /**
- * Mapeia a cor do CRLV para o value do select cor_id na ABM
+ * Mapeia a cor do CRLV para o value do select cor_id no sistema
  */
 function mapearCor(corCRLV) {
   if (!corCRLV) return null;
@@ -543,7 +543,7 @@ function mapearCor(corCRLV) {
 }
 
 /**
- * Mapeia a marca do CRLV para o value do select marca_id na ABM
+ * Mapeia a marca do CRLV para o value do select marca_id no sistema
  * Tenta match parcial no nome da marca
  */
 function mapearMarca(marcaModelo) {
@@ -794,14 +794,14 @@ async function preencherVeiculo(dadosCRLV, dadosANTT, dadosCNHProp, tipoContrato
 
     // Estado e Cidade (select2 AJAX — mesmo do motorista)
     if (dadosCRLV.estado) {
-      const estadoResult = await buscarEstadoABM(dadosCRLV.estado);
+      const estadoResult = await buscarEstadoSistema(dadosCRLV.estado);
       if (estadoResult) {
         if (preencherSelect2Ajax('estado_id', estadoResult.id, estadoResult.texto)) {
           preenchidos.push('Estado');
 
           if (dadosCRLV.cidade) {
             await new Promise(r => setTimeout(r, 500));
-            const cidadeResult = await buscarCidadeABM(estadoResult.id, dadosCRLV.cidade);
+            const cidadeResult = await buscarCidadeSistema(estadoResult.id, dadosCRLV.cidade);
             if (cidadeResult) {
               if (preencherSelect2Ajax('cidade_id', cidadeResult.id, cidadeResult.texto)) {
                 preenchidos.push('Cidade');
@@ -1038,7 +1038,7 @@ async function preencherCarreta(dadosCRLV, dadosANTT, tipoContrato) {
           // Cidade — select2 com opções, buscar pelo texto
           if (dadosCRLV.cidade) {
             await new Promise(r => setTimeout(r, 500));
-            const cidadeResult = await buscarCidadeABM(estadoValue, dadosCRLV.cidade);
+            const cidadeResult = await buscarCidadeSistema(estadoValue, dadosCRLV.cidade);
             if (cidadeResult) {
               if (preencherSelect2Ajax('cidade_id', cidadeResult.id, cidadeResult.texto)) {
                 preenchidos.push('Cidade');

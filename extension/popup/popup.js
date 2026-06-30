@@ -5,7 +5,7 @@
 // 1. Usuário clica no ícone da extensão → popup abre
 // 2. Popup salva o ID da aba Risk Manager e abre esta mesma página como aba
 // 3. Na aba, file inputs funcionam normalmente
-// 4. Ao clicar "Extrair e preencher", envia mensagem para a aba ABM salva
+// 4. Ao clicar "Extrair e preencher", envia mensagem para a aba do sistema salva
 
 const WORKER_URL_PADRAO = 'http://127.0.0.1:8787';
 
@@ -23,8 +23,8 @@ if (!modoAba) {
       return;
     }
 
-    // Salvar o ID e URL da aba ABM para uso posterior
-    chrome.storage.local.set({ abmTabId: tab.id, abmTabUrl: tab.url || '' }, () => {
+    // Salvar o ID e URL da aba do sistema para uso posterior
+    chrome.storage.local.set({ sistemaTabId: tab.id, sistemaTabUrl: tab.url || '' }, () => {
       // Abrir esta mesma página como aba do navegador
       const pageUrl = chrome.runtime.getURL('popup/popup.html?mode=tab');
       chrome.tabs.create({ url: pageUrl });
@@ -87,22 +87,22 @@ function inicializarUI() {
   let formularioDetectado = null;
 
   // ID da aba Risk Manager (salvo pelo popup)
-  let abmTabId = null;
+  let sistemaTabId = null;
 
   // Carregar configurações salvas
-  chrome.storage.local.get(['workerUrl', 'abmTabId', 'abmTabUrl'], (data) => {
+  chrome.storage.local.get(['workerUrl', 'sistemaTabId', 'sistemaTabUrl'], (data) => {
     workerUrlInput.value = data.workerUrl || WORKER_URL_PADRAO;
-    abmTabId = data.abmTabId || null;
-    const abmUrl = data.abmTabUrl || '';
+    sistemaTabId = data.sistemaTabId || null;
+    const sistemaUrl = data.sistemaTabUrl || '';
 
-    // Verificar se a aba ABM está no domínio correto
-    if (!abmUrl.includes('sistema-exemplo.local')) {
+    // Verificar se a aba do sistema está no domínio correto
+    if (!sistemaUrl.includes('sistema-exemplo.local')) {
       mostrarStatus('erro', 'Abra o formulário de cadastro na Risk Manager e clique no ícone da extensão novamente.');
       return;
     }
 
     // Verificar se a aba ainda existe e tem o content script
-    chrome.tabs.sendMessage(abmTabId, { acao: 'verificar_pagina' }, (resposta) => {
+    chrome.tabs.sendMessage(sistemaTabId, { acao: 'verificar_pagina' }, (resposta) => {
       if (chrome.runtime.lastError) {
         mostrarStatus('erro', 'Recarregue a página da Risk Manager (F5) e clique no ícone da extensão novamente.');
         return;
@@ -349,7 +349,7 @@ function inicializarUI() {
 
   // Botão Extrair e Preencher
   btnExtrair.addEventListener('click', async () => {
-    if (!abmTabId) return;
+    if (!sistemaTabId) return;
 
     btnExtrair.disabled = true;
     btnExtrair.textContent = 'Processando...';
@@ -475,11 +475,11 @@ function inicializarUI() {
    * Envia mensagem de preenchimento para o content script
    */
   function enviarPreenchimento(mensagem) {
-    chrome.tabs.sendMessage(abmTabId, mensagem, (resposta) => {
+    chrome.tabs.sendMessage(sistemaTabId, mensagem, (resposta) => {
       progressoFill.style.width = '100%';
 
       if (chrome.runtime.lastError) {
-        mostrarResultado('erro', 'Erro ao comunicar com a página ABM. Recarregue e tente novamente.');
+        mostrarResultado('erro', 'Erro ao comunicar com a página do sistema. Recarregue e tente novamente.');
         return;
       }
 
