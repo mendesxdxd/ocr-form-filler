@@ -1,0 +1,110 @@
+/* Estilos injetados pelo content script na página da Risk Manager */
+
+/* Campo não preenchido pelo OCR — borda amarela */
+.abm-campo-faltante {
+  border: 2px solid #f0ad4e !important;
+  background-color: #fcf8e3 !important;
+  box-shadow: 0 0 5px rgba(240, 173, 78, 0.5) !important;
+}
+
+/* Grupo do campo faltante — label com fundo amarelo */
+.abm-grupo-faltante > label {
+  color: #8a6d3b !important;
+  font-weight: bold !important;
+}
+
+/* Container select2 quando o campo está faltante */
+.abm-grupo-faltante .select2-selection {
+  border: 2px solid #f0ad4e !important;
+  background-color: #fcf8e3 !important;
+}
+
+/* Notificação flutuante da extensão */
+.abm-notificacao {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 99999;
+  max-width: 450px;
+  padding: 15px 20px;
+  border-radius: 8px;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  animation: abm-slide-in 0.3s ease-out;
+  cursor: pointer;
+}
+
+.abm-notificacao:hover {
+  opacity: 0.9;
+}
+
+/* Notificação de sucesso (verde) */
+.abm-notificacao-sucesso {
+  background-color: #dff0d8;
+  border: 1px solid #3c763d;
+  color: #3c763d;
+}
+
+/* Notificação de aviso (amarelo) */
+.abm-notificacao-aviso {
+  background-color: #fcf8e3;
+  border: 1px solid #8a6d3b;
+  color: #8a6d3b;
+}
+
+/* Notificação de erro (vermelho) */
+.abm-notificacao-erro {
+  background-color: #f2dede;
+  border: 1px solid #a94442;
+  color: #a94442;
+}
+
+/* Notificação de alerta de documento vencido (laranja) */
+.abm-notificacao-alerta {
+  background-color: #fff3e0;
+  border: 1px solid #e65100;
+  color: #e65100;
+}
+
+/* Título da notificação */
+.abm-notificacao-titulo {
+  font-weight: bold;
+  margin-bottom: 5px;
+  font-size: 15px;
+}
+
+/* Lista de campos na notificação */
+.abm-notificacao-lista {
+  margin: 5px 0 0 0;
+  padding-left: 18px;
+}
+
+.abm-notificacao-lista li {
+  margin-bottom: 2px;
+}
+
+/* Animação de entrada */
+@keyframes abm-slide-in {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Animação de saída */
+@keyframes abm-slide-out {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}

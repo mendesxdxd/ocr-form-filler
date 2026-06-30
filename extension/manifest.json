@@ -1,0 +1,53 @@
+{
+  "manifest_version": 3,
+  "name": "Risk Manager - Preenchimento Automático",
+  "version": "1.0.4",
+  "description": "Extensão para preencher automaticamente cadastros na Risk Manager usando OCR via Gemini - retry/fallback de modelo e mensagens de erro claras",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "ocr-form-bot@example.local",
+      "strict_min_version": "109.0"
+    }
+  },
+  "permissions": [
+    "activeTab",
+    "tabs",
+    "storage"
+  ],
+  "host_permissions": [
+    "http://sistema-exemplo.local/*"
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "background": {
+    "scripts": ["background/service-worker.js"]
+  },
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; connect-src http://127.0.0.1:* https://viacep.com.br/ws/ https://*.workers.dev; style-src 'self' 'unsafe-inline'"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://sistema-exemplo.local/*"],
+      "js": [
+        "lib/validators.js",
+        "lib/formatters.js",
+        "lib/form-detector.js",
+        "lib/field-mapper.js",
+        "content/content.js"
+      ],
+      "css": ["content/content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}

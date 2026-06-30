@@ -1,0 +1,361 @@
+/* Estilos do popup da extensão Risk Manager */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 360px;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  font-size: 14px;
+  color: #333;
+  background: #f5f6fa;
+}
+
+/* Quando aberto como aba, centralizar e dar mais espaço */
+body.modo-aba {
+  width: 100%;
+  max-width: 480px;
+  margin: 40px auto;
+  background: #ecf0f1;
+}
+
+body.modo-aba .container {
+  background: #f5f6fa;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+}
+
+/* Input file oculto mas acessível */
+.input-file-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.container {
+  padding: 16px;
+}
+
+h1 {
+  font-size: 18px;
+  color: #2980b9;
+  margin-bottom: 2px;
+}
+
+.subtitulo {
+  font-size: 12px;
+  color: #7f8c8d;
+  margin-bottom: 12px;
+}
+
+/* Status da página */
+.status {
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.status-verificando {
+  background: #ffeaa7;
+  color: #6c5700;
+}
+
+.status-ok {
+  background: #d4edda;
+  color: #155724;
+}
+
+.status-erro {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+/* Upload */
+.upload-grupo {
+  position: relative;
+  margin-bottom: 10px;
+}
+
+.upload-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: #fff;
+  border: 2px dashed #bdc3c7;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.upload-label:hover {
+  border-color: #2980b9;
+  background: #ebf5fb;
+}
+
+.upload-label.tem-arquivo {
+  border-color: #27ae60;
+  border-style: solid;
+  background: #eafaf1;
+}
+
+.upload-icone {
+  font-size: 20px;
+}
+
+.upload-texto {
+  flex: 1;
+  font-size: 13px;
+}
+
+.upload-arquivo {
+  font-size: 11px;
+  color: #27ae60;
+  font-weight: bold;
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.btn-limpar {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 22px;
+  height: 22px;
+  border: none;
+  background: #e74c3c;
+  color: #fff;
+  border-radius: 50%;
+  font-size: 11px;
+  cursor: pointer;
+  line-height: 22px;
+  text-align: center;
+  padding: 0;
+}
+
+.btn-limpar:hover {
+  background: #c0392b;
+}
+
+/* Campos extras (tipo motorista, telefone, CEP) */
+.campo-grupo {
+  margin-bottom: 10px;
+}
+
+.campo-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #555;
+  margin-bottom: 4px;
+}
+
+.campo-input {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #bdc3c7;
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+.campo-input:focus {
+  border-color: #2980b9;
+  outline: none;
+  box-shadow: 0 0 3px rgba(41, 128, 185, 0.3);
+}
+
+.radio-grupo {
+  display: flex;
+  gap: 12px;
+}
+
+.radio-opcao {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 6px 10px;
+  border: 1px solid #bdc3c7;
+  border-radius: 6px;
+  flex: 1;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.radio-opcao:has(input:checked) {
+  border-color: #2980b9;
+  background: #ebf5fb;
+  color: #2980b9;
+  font-weight: 600;
+}
+
+.radio-opcao input[type="radio"] {
+  margin: 0;
+}
+
+.cep-linha {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cep-linha .campo-input {
+  flex: 1;
+}
+
+.cep-status {
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.cep-status.ok { color: #27ae60; }
+.cep-status.erro { color: #e74c3c; }
+.cep-status.buscando { color: #7f8c8d; }
+
+.cep-endereco {
+  margin-top: 4px;
+  padding: 6px 10px;
+  background: #eafaf1;
+  border-radius: 4px;
+  font-size: 12px;
+  color: #2c3e50;
+  line-height: 1.5;
+}
+
+/* Botão principal */
+.btn-principal {
+  width: 100%;
+  padding: 12px;
+  background: #2980b9;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 6px;
+  transition: background 0.2s;
+}
+
+.btn-principal:hover:not(:disabled) {
+  background: #2471a3;
+}
+
+.btn-principal:disabled {
+  background: #bdc3c7;
+  cursor: not-allowed;
+}
+
+/* Progresso */
+.progresso {
+  margin-top: 12px;
+}
+
+.progresso-barra {
+  height: 6px;
+  background: #ecf0f1;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.progresso-fill {
+  height: 100%;
+  background: #2980b9;
+  border-radius: 3px;
+  width: 0%;
+  transition: width 0.3s;
+  animation: progresso-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes progresso-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.progresso-texto {
+  display: block;
+  text-align: center;
+  font-size: 12px;
+  color: #7f8c8d;
+  margin-top: 4px;
+}
+
+/* Resultado */
+.resultado {
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.resultado-sucesso {
+  background: #d4edda;
+  color: #155724;
+}
+
+.resultado-aviso {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.resultado-erro {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+/* Configurações */
+.config {
+  margin-top: 14px;
+  border-top: 1px solid #ecf0f1;
+  padding-top: 10px;
+}
+
+.config summary {
+  font-size: 12px;
+  color: #7f8c8d;
+  cursor: pointer;
+}
+
+.config label {
+  display: block;
+  font-size: 12px;
+  margin-top: 8px;
+  color: #555;
+}
+
+.config input {
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid #bdc3c7;
+  border-radius: 4px;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.btn-config {
+  margin-top: 6px;
+  padding: 4px 12px;
+  background: #27ae60;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.btn-config:hover {
+  background: #219a52;
+}

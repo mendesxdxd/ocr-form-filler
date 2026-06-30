@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Risk Manager - Preenchimento</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Risk Manager</h1>
+    <p class="subtitulo">Preenchimento automático</p>
+
+    <!-- Status da página -->
+    <div id="status-pagina" class="status status-verificando">
+      Verificando página...
+    </div>
+
+    <!-- Área de upload -->
+    <div id="area-uploads" style="display: none;">
+      
+      <!-- === SEÇÃO MOTORISTA === -->
+      <div id="secao-motorista" style="display:none">
+        <!-- Upload CNH -->
+        <div class="upload-grupo">
+          <label for="input-cnh" class="upload-label">
+            <span class="upload-icone">&#128196;</span>
+            <span class="upload-texto">CNH (obrigatório)</span>
+            <span id="nome-cnh" class="upload-arquivo"></span>
+          </label>
+          <input type="file" id="input-cnh" accept="image/*,.pdf" class="input-file-oculto">
+          <button id="btn-limpar-cnh" class="btn-limpar" style="display:none" title="Remover arquivo">X</button>
+        </div>
+
+        <!-- Upload Comprovante -->
+        <div class="upload-grupo">
+          <label for="input-comprovante" class="upload-label">
+            <span class="upload-icone">&#127968;</span>
+            <span class="upload-texto">Comprovante de endereço (opcional)</span>
+            <span id="nome-comprovante" class="upload-arquivo"></span>
+          </label>
+          <input type="file" id="input-comprovante" accept="image/*,.pdf" class="input-file-oculto">
+          <button id="btn-limpar-comprovante" class="btn-limpar" style="display:none" title="Remover arquivo">X</button>
+        </div>
+
+        <!-- Tipo Motorista -->
+        <div class="campo-grupo">
+          <label class="campo-label">Tipo Motorista</label>
+          <div class="radio-grupo">
+            <label class="radio-opcao">
+              <input type="radio" name="tipo-motorista" value="3" checked>
+              <span>Terceiro</span>
+            </label>
+            <label class="radio-opcao">
+              <input type="radio" name="tipo-motorista" value="1">
+              <span>Agregado</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Telefone / Celular -->
+        <div class="campo-grupo">
+          <label for="input-telefone" class="campo-label">Telefone / Celular</label>
+          <input type="text" id="input-telefone" class="campo-input" placeholder="(11) 99999-9999" maxlength="15">
+        </div>
+
+        <!-- CEP -->
+        <div class="campo-grupo">
+          <label for="input-cep" class="campo-label">CEP</label>
+          <div class="cep-linha">
+            <input type="text" id="input-cep" class="campo-input" placeholder="00000-000" maxlength="9">
+            <span id="cep-status" class="cep-status"></span>
+          </div>
+          <div id="cep-endereco" class="cep-endereco" style="display:none"></div>
+        </div>
+      </div>
+
+      <!-- === SEÇÃO VEÍCULO / CARRETA === -->
+      <div id="secao-veiculo" style="display:none">
+        <!-- Tipo de Contrato -->
+        <div class="campo-grupo">
+          <label class="campo-label">Tipo de Contrato</label>
+          <div class="radio-grupo">
+            <label class="radio-opcao">
+              <input type="radio" name="tipo-contrato" value="1" checked>
+              <span>Terceiro</span>
+            </label>
+            <label class="radio-opcao">
+              <input type="radio" name="tipo-contrato" value="3">
+              <span>Agregado</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Upload CRLV -->
+        <div class="upload-grupo">
+          <label for="input-crlv" class="upload-label">
+            <span class="upload-icone">&#128663;</span>
+            <span class="upload-texto">CRLV (obrigatório)</span>
+            <span id="nome-crlv" class="upload-arquivo"></span>
+          </label>
+          <input type="file" id="input-crlv" accept="image/*,.pdf" class="input-file-oculto">
+          <button id="btn-limpar-crlv" class="btn-limpar" style="display:none" title="Remover arquivo">X</button>
+        </div>
+
+        <!-- Upload ANTT -->
+        <div class="upload-grupo">
+          <label for="input-antt" class="upload-label">
+            <span class="upload-icone">&#128203;</span>
+            <span class="upload-texto">ANTT / RNTRC (obrigatório)</span>
+            <span id="nome-antt" class="upload-arquivo"></span>
+          </label>
+          <input type="file" id="input-antt" accept="image/*,.pdf" class="input-file-oculto">
+          <button id="btn-limpar-antt" class="btn-limpar" style="display:none" title="Remover arquivo">X</button>
+        </div>
+
+        <!-- Upload CNH Proprietário (apenas veículo PF) -->
+        <div id="grupo-cnh-prop" class="upload-grupo">
+          <label for="input-cnh-prop" class="upload-label">
+            <span class="upload-icone">&#128100;</span>
+            <span class="upload-texto">CNH Proprietário (PF, opcional)</span>
+            <span id="nome-cnh-prop" class="upload-arquivo"></span>
+          </label>
+          <input type="file" id="input-cnh-prop" accept="image/*,.pdf" class="input-file-oculto">
+          <button id="btn-limpar-cnh-prop" class="btn-limpar" style="display:none" title="Remover arquivo">X</button>
+        </div>
+      </div>
+
+      <!-- Botão principal -->
+      <button id="btn-extrair" class="btn-principal" disabled>
+        Extrair e preencher
+      </button>
+
+      <!-- Barra de progresso -->
+      <div id="progresso" class="progresso" style="display:none">
+        <div class="progresso-barra">
+          <div id="progresso-fill" class="progresso-fill"></div>
+        </div>
+        <span id="progresso-texto" class="progresso-texto">Enviando documentos...</span>
+      </div>
+
+      <!-- Resultado -->
+      <div id="resultado" class="resultado" style="display:none"></div>
+    </div>
+
+    <!-- Configuração do Worker URL -->
+    <div class="config">
+      <details>
+        <summary>Configurações</summary>
+        <label for="worker-url">URL do Worker:</label>
+        <input type="text" id="worker-url" placeholder="http://127.0.0.1:8787">
+        <button id="btn-salvar-config" class="btn-config">Salvar</button>
+      </details>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
